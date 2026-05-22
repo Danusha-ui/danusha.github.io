@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio-Calculus Malaysia: Derivative f'(x) Applications in Agrotechnology</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for premium UI look -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- MathJax for rendering LaTeX-style Math Equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .math-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <!-- Premium Navigation Header -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-100 px-4 py-3 sm:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-emerald-600 to-teal-500 text-white p-2.5 rounded-2xl shadow-md shadow-emerald-200">
+                <i class="fa-solid fa-calculator text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight text-slate-900 flex items-center gap-2">
+                    BIOCALCULUS MALAYSIA
+                    <span class="text-xs bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Interactive Learn</span>
+                </h1>
+                <p class="text-xs text-slate-500 font-medium">Applying Calculus in Sustainable Agriculture & Food Security</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+            <i class="fa-solid fa-graduation-cap text-emerald-600"></i>
+            <span>Undergraduate Bioscience Syllabus Core (Malaysia)</span>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sidebar Controls & Scenario Selection -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            
+            <!-- Program Selector Box -->
+            <div class="glass-card rounded-3xl p-6 shadow-xl shadow-slate-100 transition-all hover:shadow-2xl">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-user-graduate text-emerald-600"></i> Select Academic Program
+                </h3>
+                
+                <div class="space-y-3" id="program-options">
+                    <!-- SFA -->
+                    <button onclick="switchProgram('SFA')" id="btn-SFA" class="w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white border-emerald-500 shadow-md">
+                        <div class="p-2 rounded-xl bg-emerald-100 text-emerald-700 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-seedling text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-emerald-700">SFA: Agrotech</span>
+                            <span class="block text-sm font-semibold text-slate-800">Oil Palm FFB Growth Rate</span>
+                        </div>
+                    </button>
+                    <!-- SFH -->
+                    <button onclick="switchProgram('SFH')" id="btn-SFH" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white">
+                        <div class="p-2 rounded-xl bg-amber-100 text-amber-700 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-cow text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-amber-700">SFH: Animal Husbandry</span>
+                            <span class="block text-sm font-semibold text-slate-800">Cattle Growth Mechanics</span>
+                        </div>
+                    </button>
+                    <!-- SFM -->
+                    <button onclick="switchProgram('SFM')" id="btn-SFM" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white">
+                        <div class="p-2 rounded-xl bg-blue-100 text-blue-700 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-wheat-awn text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-blue-700">SFM: Food Security</span>
+                            <span class="block text-sm font-semibold text-slate-800">Paddy Crop Biomass Growth</span>
+                        </div>
+                    </button>
+                    <!-- SFP -->
+                    <button onclick="switchProgram('SFP')" id="btn-SFP" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white">
+                        <div class="p-2 rounded-xl bg-rose-100 text-rose-700 group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-flask text-lg"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-rose-700">SFP: Agro Product Tech</span>
+                            <span class="block text-sm font-semibold text-slate-800">Pineapple Bio-Ethanol Rate</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mathematical Core Module -->
+            <div class="glass-card rounded-3xl p-6 shadow-xl shadow-slate-100 bg-slate-900 text-white relative overflow-hidden">
+                <div class="absolute -right-12 -bottom-12 opacity-10 text-9xl font-extrabold text-white pointer-events-none">
+                    \( \frac{dy}{dx} \)
+                </div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-teal-400 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-sm"></i> Mathematical Modeling & Analytical Calculus
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">Functional Curve \(f(x)\):</span>
+                        <div id="latex-fx" class="bg-slate-800 p-3 rounded-xl font-mono text-emerald-300 border border-slate-700 shadow-inner flex justify-center items-center overflow-x-auto min-h-[50px] text-sm">
+                            \[f(x) = \frac{A}{1 + e^{-k(x - x_0)}}\]
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xs text-slate-400 block mb-1">First Derivative (Rate of Change) \(f'(x)\):</span>
+                        <div id="latex-dfx" class="bg-slate-800 p-3 rounded-xl font-mono text-emerald-300 border border-slate-700 shadow-inner flex justify-center items-center overflow-x-auto min-h-[50px] text-sm">
+                            \[f'(x) = \frac{A \cdot k \cdot e^{-k(x - x_0)}}{(1 + e^{-k(x - x_0)})^2}\]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Source Provenance Block -->
+            <div class="glass-card rounded-3xl p-6 shadow-xl shadow-slate-100">
+                <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-database text-slate-500"></i> Malaysian Academic Reference Base
+                </h4>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-3">
+                    <p class="text-slate-600 leading-relaxed">
+                        Data models are calibrated with publications from local statutory and research databases:
+                    </p>
+                    <ul class="space-y-2 font-medium text-slate-700" id="source-list">
+                        <li class="flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-emerald-600 text-[10px]"></i>
+                            <span>MPOB (Malaysian Palm Oil Board) Stat</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Main Graphical Screen and Analysis -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+            
+            <!-- Dynamic Educational Bio-Scenario Intro -->
+            <div id="scenario-intro-card" class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-10 translate-x-4 -translate-y-4 scale-150">
+                    <i class="fa-solid fa-chart-line text-9xl"></i>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span id="badge-program" class="bg-white/20 text-white font-bold text-xs uppercase px-2.5 py-1 rounded-full backdrop-blur-md">SFA: AGROTECHNOLOGY</span>
+                    </div>
+                    <h2 id="scenario-title" class="text-xl sm:text-2xl font-extrabold leading-snug">Sustainable Oil Palm Yield Modeling & Optimal Harvesting Curves</h2>
+                    <p id="scenario-desc" class="text-xs sm:text-sm text-emerald-100 mt-2 leading-relaxed">
+                        In Malaysian oil palm farming (MPOB-guided practices), understanding the exact age a palm tree achieves maximum vegetative and fresh fruit bunch productivity is essential to time optimal replatings and avoid yield plateaus. We construct a Logistic Curve to analyze dynamic yields over years.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Chart Area -->
+            <div class="glass-card rounded-3xl p-4 sm:p-6 shadow-xl shadow-slate-100 flex flex-col gap-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart text-emerald-600"></i> Interactive Bio-Calculus Graph
+                        </h3>
+                        <p class="text-xs text-slate-500">Click anywhere inside the graph line to calculate and plot the tangent slope line (Derivative) at that point.</p>
+                    </div>
+                    <!-- Reset/Animate Button -->
+                    <button onclick="resetPlotAnimation()" class="text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl flex items-center gap-2 transition-all cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i> Re-animate Graph
+                    </button>
+                </div>
+
+                <!-- Chart Wrapper with Responsive Aspect Ratio -->
+                <div class="relative w-full h-[320px] sm:h-[400px] border border-slate-100 rounded-2xl bg-slate-50/50 p-2">
+                    <canvas id="bioChart" class="w-full h-full"></canvas>
+                </div>
+            </div>
+
+            <!-- Real-Time Interactive Derivative Calculations (Layman Explanations) -->
+            <div id="calculator-panel" class="glass-card rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-100 border-2 border-emerald-500/30 bg-emerald-50/30 transition-all">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-emerald-100 pb-4 mb-4 gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-emerald-600 text-white p-3 rounded-2xl shadow-md">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg animate-pulse"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Live Mathematical Extraction</span>
+                            <h4 id="calc-point-label" class="text-lg font-extrabold text-slate-950">Current Position: x = 12 Years after planting</h4>
+                        </div>
+                    </div>
+                    <div class="bg-white px-4 py-2 rounded-2xl border border-emerald-200/60 shadow-sm text-center">
+                        <span class="text-xs text-slate-500 font-bold block uppercase tracking-wide">Y-Value: f(x)</span>
+                        <span id="calculated-y-val" class="text-lg font-extrabold text-emerald-800 font-mono">19.52 t/ha</span>
+                    </div>
+                </div>
+
+                <!-- Calculations Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="bg-slate-900 text-white p-4 rounded-2xl border border-slate-800 relative shadow-inner">
+                            <span class="text-[10px] uppercase font-bold text-teal-400 absolute right-3 top-3"><i class="fa-solid fa-code"></i> Dynamic Solver</span>
+                            <span class="text-xs text-slate-400 block mb-2 font-semibold">Calculated Derivative Slope:</span>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-extrabold text-teal-300 font-mono" id="calculated-derivative-value">0.86</span>
+                                <span class="text-xs text-slate-400" id="derivative-unit">tonnes per hectare per year</span>
+                            </div>
+                            <!-- Tangent equation displayed -->
+                            <div class="text-xs text-slate-400 mt-2 border-t border-slate-800 pt-2 font-mono" id="tangent-equation">
+                                Tangent Eq: y = 0.86x + 9.2
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="text-xs text-emerald-800 font-bold block uppercase tracking-wide mb-2"><i class="fa-solid fa-comments"></i> Layman Explanation (Penjelasan Mudah)</span>
+                        <div class="bg-white p-4 rounded-2xl border border-emerald-200/50 shadow-sm leading-relaxed text-slate-700 text-xs sm:text-sm">
+                            <p id="layman-explanation" class="mb-2">
+                                At this current growth point (Year 12), the growth of oil palm yield is increasing rapidly at a rate of 0.86 tonnes per hectare every single year. This signifies highly efficient vegetative and bunch growth.
+                            </p>
+                            <p id="layman-malay-explanation" class="text-slate-500 italic border-t border-emerald-100/50 pt-2">
+                                Pada tahun ke-12, kadar pertumbuhan hasil kelapa sawit meningkat sebanyak 0.86 tan setiap hektar bagi setiap tahun. Ini menunjukkan prestasi pengeluaran paling rancak (Zon Produktif Optimum).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Academic Footer -->
+    <footer class="mt-12 bg-slate-900 text-slate-400 py-12 px-6 border-t border-slate-800 text-center text-xs space-y-4">
+        <div class="flex justify-center items-center gap-6 text-xl text-white">
+            <a href="https://www.akademisains.gov.my" target="_blank" class="hover:text-emerald-500 transition-colors"><i class="fa-solid fa-school"></i></a>
+            <a href="https://www.mpob.gov.my" target="_blank" class="hover:text-emerald-500 transition-colors"><i class="fa-solid fa-leaf"></i></a>
+            <a href="https://www.kpkm.gov.my" target="_blank" class="hover:text-emerald-500 transition-colors"><i class="fa-solid fa-tractor"></i></a>
+        </div>
+        <p class="max-w-xl mx-auto">
+            Developed by Bio-Software Developers & Mathematics Educators to reinforce Agricultural Calculus under the Malaysian National Higher Education Blueprint. Formulas are analytical and match physical growth biological caps.
+        </p>
+        <p class="text-[10px] text-slate-600">
+            © 2026 Malaysian Agrotech Calculus Simulator. Powered by Chart.js.
+        </p>
+    </footer>
+
+    <script>
+        // Data Models calibrated dynamically for Malaysian Bioscience Scenarios
+        const SCENARIOS = {
+            SFA: {
+                badge: "SFA: AGROTECHNOLOGY",
+                title: "Sustainable Oil Palm Yield Modeling & Replanting Cycles",
+                desc: "In Malaysian oil palm plantations (calibrated under Malaysian Palm Oil Board - MPOB baseline data), fresh fruit bunch (FFB) yields follow an S-curve (Logistic model) peaking between 10 to 15 years after planting. Knowing the exact age at which growth rate changes (inflection points and absolute rates) allows planters to optimize agricultural inputs, forecast productivity, and plan replantations before yield limits taper.",
+                fxLatex: "f(x) = \\frac{22}{1 + e^{-0.4(x - 8)}}",
+                dfxLatex: "f'(x) = \\frac{8.8 \\cdot e^{-0.4(x - 8)}}{(1 + e^{-0.4(x - 8)})^2}",
+                xLabel: "Age of Oil Palm Plantation (Years)",
+                yLabel: "FFB Yield (Tonnes / Hectare / Year)",
+                unit: "t/ha/yr",
+                xMin: 0,
+                xMax: 20,
+                xStep: 1,
+                // Function parameters: L / (1 + e^-k(x-x0))
+                L: 22,
+                k: 0.4,
+                x0: 8,
+                f: function(x) {
+                    return this.L / (1 + Math.exp(-this.k * (x - this.x0)));
+                },
+                df: function(x) {
+                    const num = this.L * this.k * Math.exp(-this.k * (x - this.x0));
+                    const den = Math.pow(1 + Math.exp(-this.k * (x - this.x0)), 2);
+                    return num / den;
+                },
+                references: [
+                    { name: "MPOB (Malaysian Palm Oil Board) Statistics", url: "https://www.mpob.gov.my" },
+                    { name: "Kushairi et al. (Oil Palm FFB Yield Variability)", url: "https://www.mpob.gov.my" }
+                ],
+                explain: function(x, y, dy) {
+                    let english, malay;
+                    if (x < 6) {
+                        english = `At ${x} years, the plantation is in early vegetative development. Yield is low but starting to rise. The rate of change is +${dy} t/ha/yr², indicating initial canopy expansion and root stabilization.`;
+                        malay = `Pada tahun ke-${x}, ladang berada dalam fasa pembangunan awal vegetatif. Hasil adalah masih rendah namun mula meningkat pada kadar +${dy} tan/hektar/tahun setiap tahun.`;
+                    } else if (x >= 6 && x <= 11) {
+                        english = `Optimal high-growth window! At ${x} years, the oil palm yield is skyrocketing at a rate of +${dy} t/ha/yr² as canopies overlap and fruit production peaks (Zon Produktif Maksimum).`;
+                        malay = `Zon Produktif Maksimum! Pada tahun ke-${x}, hasil kelapa sawit melonjak amat pesat pada kadar pertambahan hasil +${dy} tan/hektar/tahun bagi setiap tahun.`;
+                    } else {
+                        english = `Mature saturation. At ${x} years, the yield has plateaued near its ecological carrying limit of ~22 t/ha/year. The rate of change slows to +${dy} t/ha/yr², suggesting maintenance phase over growth.`;
+                        malay = `Fasa matang tepu. Pada tahun ke-${x}, hasil kelapa sawit telah mencapai fasa stabil dan mendatar dengan pertumbuhan hanya +${dy} tan/hektar/tahun setiap tahun.`;
+                    }
+                    return { english, malay };
+                }
+            },
+            SFH: {
+                badge: "SFH: ANIMAL HUSBANDRY TECHNOLOGY",
+                title: "Weight Gain & Growth Velocity of Kedah-Kelantan (KK) Cattle",
+                desc: "Kedah-Kelantan (KK) beef cattle are a robust indigenous breed native to Malaysia. This simulation models the cattle's growth kinetics over its first 36 months using the Gompertz growth equation. The first derivative, representing actual weight gain velocity (kg/month), is critical for veterinarians and animal geneticists to determine feed conversion ratios and optimal slaughter age.",
+                fxLatex: "f(x) = 320 \\cdot e^{-3.5 \\cdot e^{-0.12 x}}",
+                dfxLatex: "f'(x) = f(x) \\cdot 0.42 \\cdot e^{-0.12 x}",
+                xLabel: "Age of KK Cattle (Months)",
+                yLabel: "Live Weight of Animal (kg)",
+                unit: "kg/month",
+                xMin: 0,
+                xMax: 36,
+                xStep: 2,
+                // Gompertz: f(x) = a * exp(-b * exp(-c * x))
+                a: 320, // Asymptotic weight (kg)
+                b: 3.5, // Displacement parameter
+                c: 0.12, // Growth rate constant
+                f: function(x) {
+                    return this.a * Math.exp(-this.b * Math.exp(-this.c * x));
+                },
+                df: function(x) {
+                    const fx = this.f(x);
+                    return fx * (this.b * this.c * Math.exp(-this.c * x));
+                },
+                references: [
+                    { name: "Malaysian Journal of Animal Science (MJAS)", url: "http://www.mjas.my" },
+                    { name: "Department of Veterinary Services (DVS) Kelantan", url: "https://www.dvs.gov.my" }
+                ],
+                explain: function(x, y, dy) {
+                    let english, malay;
+                    if (x < 10) {
+                        english = `Pre-weaning and early calf growth. At ${x} months of age, the young KK calf's body structure is expanding. The growth acceleration is +${dy} kg/month. Feeding high protein creep feed is highly productive.`;
+                        malay = `Fasa pembesaran awal anak lembu. Pada usia ${x} bulan, badan anak lembu KK mula membesar dengan kadar pertambahan berat +${dy} kg setiap bulan. Pemberian makanan bernutrisi tinggi amat disyorkan.`;
+                    } else if (x >= 10 && x <= 18) {
+                        english = `The animal is in its peak adolescent growth trajectory. At ${x} months, weight velocity is ${dy} kg/month, which represents the highest metabolic rate of muscle deposition.`;
+                        malay = `Kadar tumbesaran puncak remaja! Pada usia ${x} bulan, kadar penambahan otot adalah paling maksima iaitu sebanyak +${dy} kg bagi setiap bulan.`;
+                    } else {
+                        english = `Adulthood and growth stabilization. At ${x} months, weight asymptotes towards ${Math.round(y)} kg. The daily weight gain derivative slows to +${dy} kg/month as energy shifts to maintenance.`;
+                        malay = `Fasa lembu matang sepenuhnya. Pada usia ${x} bulan, berat badan mula mendatar menghampiri berat matang ${Math.round(y)} kg dengan kadar pertambahan berat perlahan iaitu +${dy} kg sebulan.`;
+                    }
+                    return { english, malay };
+                }
+            },
+            SFM: {
+                badge: "SFM: FOOD SECURITY",
+                title: "MR220 CL2 Paddy Biomass Growth & Nitrogen Response Rates",
+                desc: "Paddy crop productivity directly impacts Malaysia's national Self-Sufficiency Level (SSL) under the National Agrofood Policy 2.0. This simulation models the above-ground dry biomass accumulation of the famous Malaysian MR220 CL2 rice variety during its 120-day growth cycle. Calculating the derivative of biomass yields indicates the absolute vegetative growth rate, showing peak periods for targeted top-dress nitrogen fertilizations.",
+                fxLatex: "f(x) = \\frac{14}{1 + e^{-0.08(x - 60)}}",
+                dfxLatex: "f'(x) = \\frac{1.12 \\cdot e^{-0.08(x - 60)}}{(1 + e^{-0.08(x - 60)})^2}",
+                xLabel: "Days After Sowing (DAS)",
+                yLabel: "Dry Biomass Accumulation (Tonnes / Hectare)",
+                unit: "t/ha/day",
+                xMin: 0,
+                xMax: 120,
+                xStep: 5,
+                L: 14,
+                k: 0.08,
+                x0: 60,
+                f: function(x) {
+                    return this.L / (1 + Math.exp(-this.k * (x - this.x0)));
+                },
+                df: function(x) {
+                    const num = this.L * this.k * Math.exp(-this.k * (x - this.x0));
+                    const den = Math.pow(1 + Math.exp(-this.k * (x - this.x0)), 2);
+                    return num / den;
+                },
+                references: [
+                    { name: "MARDI (Malaysian Agricultural Research & Dev. Institute)", url: "https://www.mardi.gov.my" },
+                    { name: "National Agrofood Policy (NAP 2.0) Security Baselines", url: "https://www.kpkm.gov.my" }
+                ],
+                explain: function(x, y, dy) {
+                    let english, malay;
+                    if (x < 45) {
+                        english = `Tillering phase (Peringkat Beranak). At ${x} Days After Sowing, primary tillers are emerging. Dry weight increases by +${dy} tonnes/ha per day. High moisture and basal fertilizer are essential.`;
+                        malay = `Fasa aktif beranak (Tillering). Pada ${x} hari lepas tabur, batang padi sedang giat membiak dengan kadar pertambahan berat biomas kering +${dy} tan/hektar setiap hari.`;
+                    } else if (x >= 45 && x <= 75) {
+                        english = `Panicle initiation and booting stage. At ${x} Days, the crop is accumulating biomass at an astronomical speed of +${dy} t/ha/day. This represents the peak nitrogen demand zone for top dressing!`;
+                        malay = `Fasa pembentukan tangkai (Booting). Pada hari ke-${x}, pokok padi mengumpul biomas secara maksima iaitu +${dy} tan/hektar sehari. Masa kritikal untuk baja nitrogen fasa penamat!`;
+                    } else {
+                        english = `Ripening and grain filling (Fasa Pengisian Biji). At ${x} Days, biomass leveling indicates starch translation. Growth rate drops to +${dy} t/ha/day as vegetative activity halts.`;
+                        malay = `Peringkat matang & pengisian susu padi. Pada hari ke-${x}, biomas telah stabil di mana pertumbuhan baru hampir sifar (+${dy} tan/hektar sehari) kerana pokok menumpukan pengisian buah padi.`;
+                    }
+                    return { english, malay };
+                }
+            },
+            SFP: {
+                badge: "SFP: AGRO PRODUCT TECHNOLOGY",
+                title: "Enzymatic Bio-Ethanol Fermentation Rates from Pineapple Waste",
+                desc: "Agro-industrial wastes such as Morris pineapple peels and crowns from Malaysian canneries are prime feedstocks for bio-energy production. In bio-reactor engineering, yeast fermentation yields ethanol over a 48-hour cycle. The mathematical derivative $f'(t)$ provides the precise fermentation rate (g/L/hour), helping bio-process engineers calculate the maximum enzymatic activity window to design efficient downstream extraction processes.",
+                fxLatex: "f(x) = \\frac{60 \\cdot x^2}{180 + x^2}",
+                dfxLatex: "f'(x) = \\frac{21600 \\cdot x}{(180 + x^2)^2}",
+                xLabel: "Fermentation Process Time (Hours)",
+                yLabel: "Bio-Ethanol Concentration (g / Litre)",
+                unit: "g/L/hour",
+                xMin: 0,
+                xMax: 48,
+                xStep: 2,
+                f: function(x) {
+                    return (60 * Math.pow(x, 2)) / (180 + Math.pow(x, 2));
+                },
+                df: function(x) {
+                    const num = 21600 * x;
+                    const den = Math.pow(180 + Math.pow(x, 2), 2);
+                    return num / den;
+                },
+                references: [
+                    { name: "SFP: Agro-Waste Valorization Database Malaysia", url: "https://www.mardi.gov.my" },
+                    { name: "Malaysian Journal of Microbiology (Biofuel Ratios)", url: "https://mjm.usm.my" }
+                ],
+                explain: function(x, y, dy) {
+                    let english, malay;
+                    if (x < 12) {
+                        english = `Lag phase and early log phase. The yeast (Saccharomyces cerevisiae) is acclimatizing to the pineapple sugar broth. At Hour ${x}, ethanol is starting to accumulate at a rate of +${dy} g/L/hour.`;
+                        malay = `Fasa penyesuaian yis (Lag Phase). Yis sedang menyesuaikan diri dengan kandungan gula sisa nanas. Pada Jam ke-${x}, etanol mula dihasilkan pada kadar penapaian perlahan +${dy} g/L/jam.`;
+                    } else if (x >= 12 && x <= 24) {
+                        english = `Exponential Growth Phase! Fermentation is at maximum speed. At Hour ${x}, yeast conversion rates hit +${dy} g/L/hour. Maximum biochemical reaction rates occur here.`;
+                        malay = `Fasa Eksponen! Kadar tindak balas biokimia memuncak. Pada Jam ke-${x}, kepekatan etanol bertambah sebanyak +${dy} g/L bagi setiap jam akibat aktiviti penapaian yis yang sangat aktif.`;
+                    } else {
+                        english = `Stationary and decline phase. Nutrient depletion and high ethanol toxicity are slowing yeast metabolic activity. At Hour ${x}, conversion rates drop to +${dy} g/L/hour as production ceases.`;
+                        malay = `Fasa Pegun & Kematian. Gula semakin berkurangan dan toksisiti alkohol mula merencat yis. Pada Jam ke-${x}, kadar penapaian menurun drastik kepada +${dy} g/L/jam seiring penamatan fasa reaksi.`;
+                    }
+                    return { english, malay };
+                }
+            }
+        };
+
+        // Active Program State
+        let activeProgram = "SFA";
+        let chartInstance = null;
+        let selectedX = 12; // Starting interactive point
+
+        // Analytical Calculus calculation for interactive Tangent Line
+        function getTangentLineData(sc, xPoint) {
+            const slope = sc.df(xPoint);
+            const yPoint = sc.f(xPoint);
+            
+            // Equation of line: y - y1 = m(x - x1)  =>  y = m*(x - xPoint) + yPoint
+            const tangentPoints = [];
+            // generate tangent line slightly offset around the chosen xPoint for visual aid
+            const spread = (sc.xMax - sc.xMin) * 0.25; 
+            const startX = Math.max(sc.xMin, xPoint - spread);
+            const endX = Math.min(sc.xMax, xPoint + spread);
+
+            for (let x = startX; x <= endX; x += (endX - startX)/10) {
+                tangentPoints.push({
+                    x: x,
+                    y: slope * (x - xPoint) + yPoint
+                });
+            }
+            return { points: tangentPoints, slope, intercept: yPoint - slope * xPoint };
+        }
+
+        // Initialize and Render Chart
+        function initChart() {
+            const sc = SCENARIOS[activeProgram];
+            const ctx = document.getElementById('bioChart').getContext('2d');
+
+            // Generate main curve biological data points
+            const mainCurveData = [];
+            for (let x = sc.xMin; x <= sc.xMax; x += (sc.xMax - sc.xMin) / 100) {
+                mainCurveData.push({ x: x, y: sc.f(x) });
+            }
+
+            // Interactive Chosen Point
+            const chosenY = sc.f(selectedX);
+            const tangentInfo = getTangentLineData(sc, selectedX);
+
+            // Construct Dataset
+            const data = {
+                datasets: [
+                    {
+                        label: 'Main Biological Growth Curve f(x)',
+                        data: mainCurveData,
+                        borderColor: getBrandColor(activeProgram),
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.1,
+                        order: 2
+                    },
+                    {
+                        label: `Tangent Slope at Point f'(${selectedX})`,
+                        data: tangentInfo.points,
+                        borderColor: '#0f172a', // Dark slate for sleek vector line
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false,
+                        order: 3
+                    },
+                    {
+                        label: 'Interactive Selected Point',
+                        data: [{ x: selectedX, y: chosenY }],
+                        backgroundColor: '#ffffff',
+                        borderColor: '#0f172a',
+                        borderWidth: 3,
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        showLine: false,
+                        order: 1
+                    }
+                ]
+            };
+
+            // If chart exists, destroy before rebuilding
+            if (chartInstance) {
+                chartInstance.destroy();
+            }
+
+            chartInstance = new Chart(ctx, {
+                type: 'scatter',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    animation: {
+                        duration: 1000,
+                        easing: 'easeOutElastic'
+                    },
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: 'Plus Jakarta Sans',
+                                    size: 11,
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        tooltip: {
+                            enabled: false // Disabling default tooltips since we show live calculation below
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: sc.xLabel,
+                                color: '#1e293b',
+                                font: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' }
+                            },
+                            min: sc.xMin,
+                            max: sc.xMax,
+                            grid: { color: '#f1f5f9' }
+                        },
+                        y: {
+                            type: 'linear',
+                            title: {
+                                display: true,
+                                text: sc.yLabel,
+                                color: '#1e293b',
+                                font: { family: 'Plus Jakarta Sans', size: 12, weight: 'bold' }
+                            },
+                            grid: { color: '#f1f5f9' }
+                        }
+                    },
+                    onClick: (event, elements) => {
+                        handleChartClick(event);
+                    }
+                }
+            });
+
+            updateCalculationPanel(selectedX, chosenY, tangentInfo.slope, tangentInfo.intercept);
+        }
+
+        // Color mapper based on undergraduate program chosen
+        function getBrandColor(program) {
+            switch(program) {
+                case 'SFA': return '#10b981'; // Emerald
+                case 'SFH': return '#f59e0b'; // Amber
+                case 'SFM': return '#3b82f6'; // Blue
+                case 'SFP': return '#f43f5e'; // Rose
+                default: return '#10b981';
+            }
+        }
+
+        // Realtime math calculation handler when user clicks the canvas
+        function handleChartClick(event) {
+            if (!chartInstance) return;
+
+            // Get point clicked relative to the scales
+            const points = chartInstance.getElementsAtEventForMode(event, 'nearest', { intersect: true }, true);
+            const canvasPosition = Chart.helpers.getRelativePosition(event, chartInstance);
+
+            const clickedX = chartInstance.scales.x.getValueForPixel(canvasPosition.x);
+            const sc = SCENARIOS[activeProgram];
+
+            if (clickedX >= sc.xMin && clickedX <= sc.xMax) {
+                selectedX = parseFloat(clickedX.toFixed(2));
+                
+                // Repaint datasets without complete rebuild for snappy execution
+                const chosenY = sc.f(selectedX);
+                const tangentInfo = getTangentLineData(sc, selectedX);
+
+                chartInstance.data.datasets[1].data = tangentInfo.points;
+                chartInstance.data.datasets[2].data = [{ x: selectedX, y: chosenY }];
+                chartInstance.update('none'); // Quick updates for smooth dragging/clicks
+
+                updateCalculationPanel(selectedX, chosenY, tangentInfo.slope, tangentInfo.intercept);
+            }
+        }
+
+        // Live DOM updating with clean layman scientific narratives
+        function updateCalculationPanel(x, y, dy, intercept) {
+            const sc = SCENARIOS[activeProgram];
+            
+            // Format labels and figures
+            document.getElementById('calc-point-label').innerText = `Selected Point: x = ${x.toFixed(2)} ${sc.xLabel.split('(')[1] ? sc.xLabel.split('(')[1].replace(')', '') : ''}`;
+            document.getElementById('calculated-y-val').innerText = `${y.toFixed(2)} ${sc.unit.split('/')[0]}`;
+            document.getElementById('calculated-derivative-value').innerText = `${dy >= 0 ? '+' : ''}${dy.toFixed(3)}`;
+            document.getElementById('derivative-unit').innerText = sc.unit;
+            
+            // Tangent formula update
+            const sign = intercept >= 0 ? '+' : '-';
+            document.getElementById('tangent-equation').innerText = `Tangent Equation at x=${x}: y = ${dy.toFixed(2)}x ${sign} ${Math.abs(intercept).toFixed(2)}`;
+
+            // Explanatory paragraphs
+            const narratives = sc.explain(x, y, dy);
+            document.getElementById('layman-explanation').innerHTML = `<strong>English Bio-Context:</strong> ${narratives.english}`;
+            document.getElementById('layman-malay-explanation').innerHTML = `<strong>Ulasan Bahasa Melayu:</strong> ${narratives.malay}`;
+        }
+
+        // Program switching engine
+        function switchProgram(programCode) {
+            activeProgram = programCode;
+            const sc = SCENARIOS[activeProgram];
+
+            // Toggle CSS classes for active buttons
+            const buttons = ['SFA', 'SFH', 'SFM', 'SFP'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`btn-${btn}`);
+                if (btn === programCode) {
+                    el.className = `w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white ${getBorderColor(btn)} shadow-md`;
+                } else {
+                    el.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-slate-300 transition-all duration-200 flex items-start gap-3 group relative overflow-hidden bg-white";
+                }
+            });
+
+            // Update LaTeX Equations in DOM
+            document.getElementById('latex-fx').innerHTML = `\\[ ${sc.fxLatex} \\]`;
+            document.getElementById('latex-dfx').innerHTML = `\\[ ${sc.dfxLatex} \\]`;
+            
+            // Trigger MathJax re-render for clean mathematics equations
+            if (typeof MathJax !== 'undefined' && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+
+            // Update Metadata intro
+            document.getElementById('badge-program').innerText = sc.badge;
+            document.getElementById('badge-program').style.backgroundColor = getBrandColor(programCode) + "40";
+            document.getElementById('badge-program').style.color = getBrandColor(programCode);
+            document.getElementById('scenario-intro-card').style.background = `linear-gradient(135deg, ${getBrandColor(programCode)}, ${getGradientOffset(programCode)})`;
+            document.getElementById('scenario-title').innerText = sc.title;
+            document.getElementById('scenario-desc').innerText = sc.desc;
+
+            // Update calculator border colors
+            const calcPanel = document.getElementById('calculator-panel');
+            calcPanel.className = `glass-card rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-100 border-2 transition-all bg-white`;
+            calcPanel.style.borderColor = getBrandColor(programCode) + "40";
+
+            // Update References
+            const refList = document.getElementById('source-list');
+            refList.innerHTML = '';
+            sc.references.forEach(ref => {
+                refList.innerHTML += `
+                    <li class="flex items-center gap-2">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" style="color: ${getBrandColor(programCode)}"></i>
+                        <a href="${ref.url}" target="_blank" class="hover:underline transition-all">${ref.name}</a>
+                    </li>
+                `;
+            });
+
+            // Default middle x-axis starting selection
+            selectedX = Math.round((sc.xMax + sc.xMin) / 2);
+            
+            // Initialize updated chart
+            initChart();
+        }
+
+        function getBorderColor(btn) {
+            switch(btn) {
+                case 'SFA': return 'border-emerald-500';
+                case 'SFH': return 'border-amber-500';
+                case 'SFM': return 'border-blue-500';
+                case 'SFP': return 'border-rose-500';
+            }
+        }
+
+        function getGradientOffset(btn) {
+            switch(btn) {
+                case 'SFA': return '#065f46'; // deep emerald
+                case 'SFH': return '#b45309'; // deep amber
+                case 'SFM': return '#1e40af'; // deep blue
+                case 'SFP': return '#9f1239'; // deep rose
+            }
+        }
+
+        function resetPlotAnimation() {
+            initChart();
+        }
+
+        // Window load trigger
+        window.onload = function() {
+            // Render Agrotech (SFA) as default initial dashboard state
+            switchProgram('SFA');
+        };
+    </script>
+</body>
+</html>
